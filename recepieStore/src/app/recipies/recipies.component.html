@@ -1,0 +1,80 @@
+<app-header></app-header>
+
+<div class="container">
+    <div class="row mt-5 p-2">
+        <div class="col-lg-3">
+            <h2 class="fw-bold">Filters</h2>
+            <div class="mt-3">
+
+                <!-- ALL -->
+                <button (click)="getAllRecipes()" class="btn ">All</button>
+
+                <!-- CUISINE TYPE -->
+                <button class="btn dropdown-toggle d-block" data-bs-toggle="collapse" data-bs-target="#cuisineCollapse"
+                    aria-expanded="false">
+                    Cuisine Type
+                </button>
+
+                <div class="collapse ps-2" id="cuisineCollapse">
+                    @for (cuisine
+                    of cuisineArray; track $index) {
+                    <button (click)="filterRecipe('cuisine',cuisine)"
+                        class="btn btn-light w-100 text-start">{{cuisine}}</button>
+
+                    }
+
+                </div>
+
+                <!-- MEAL TYPE -->
+                <button class="btn dropdown-toggle d-block" data-bs-toggle="collapse" data-bs-target="#mealCollapse"
+                    aria-expanded="false">
+                    Meal Type
+                </button>
+
+                <div class="collapse ps-2" id="mealCollapse">
+                    @for (meal
+                    of mealTypeArray; track $index) {
+                    <button (click)="filterRecipe('mealType',meal)"
+                        class="btn btn-light w-100 text-start">{{meal}}</button>
+
+                    }
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-9 p-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <h2 class="fw-bold">All Recipes</h2>
+                <input [(ngModel)]="searchKey" class="bg-white p-2 rounded" type="text"
+                    placeholder="search by recipe name">
+
+            </div>
+            <div class="row mt-3">
+                @for (recipe of allRecipes | search:searchKey | paginate: { itemsPerPage: 8, currentPage: p }; track
+                $index) {
+
+                <div class="col-lg-3 p-3">
+                    <div class="card p-2">
+
+                        <img (click)="viewRecipe(recipe._id)" [src]='recipe.image' alt="">
+                        <p class="fw-bold">{{recipe.name}} </p>
+                        <p>Cusine:{{recipe.cuisine}}</p>
+                        <p>Type:{{recipe.mealType}}</p>
+                    </div>
+                </div>
+                }
+                @if((allRecipes|search:searchKey).length==0){
+                <h6 class="text-danger">No Recipes Found!!...</h6>
+                }
+
+            </div>
+            <div class="text-center">
+                <pagination-controls (pageChange)="p = $event"></pagination-controls>
+
+            </div>
+           
+        </div>
+    </div>
+</div>

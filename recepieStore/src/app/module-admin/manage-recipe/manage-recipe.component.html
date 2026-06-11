@@ -1,0 +1,187 @@
+<div class="row">
+    <div class="col-lg-2">
+        <app-sidebar></app-sidebar>
+
+    </div>
+
+
+    <div class="col-10 bg-light">
+        @if (id) {
+        <h3 class="text-center fw-bold my-4">Edit Recipe Details</h3>
+
+        }
+        @else {
+        <h3 class="text-center fw-bold my-4">Add Recipe Details</h3>
+
+        }
+
+
+        <div class="d-flex justify-content-center">
+            <div class="row shadow p-3 text-center">
+                @if (recipeDetails.image) {
+                <img [src]="recipeDetails.image" class="rounded" alt="" width="100">
+                }
+
+            </div>
+            <div class="col-11 col-xl-9">
+
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-body p-4">
+
+                        <form class="row g-3" #recipeForm="ngForm">
+
+                            <div class="col-md-6">
+                                <input [(ngModel)]="recipeDetails.name" name="name" class="form-control"
+                                    placeholder="Recipe Name">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input [(ngModel)]="recipeDetails.servings" name="servings" class="form-control"
+                                    placeholder="Recipe Servings (ex: 4)">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input [(ngModel)]="recipeDetails.prepTimeMinutes" name="prepTimeMinutes"
+                                    class="form-control" placeholder="Preparation Time (minutes)">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input [(ngModel)]="recipeDetails.cookTimeMinutes" name="cookTimeMinutes"
+                                    class="form-control" placeholder="Cooking Time (minutes)">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input [(ngModel)]="recipeDetails.image" name="image" class="form-control"
+                                    placeholder="Recipe Image URL">
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <input [(ngModel)]="recipeDetails.caloriesPerServing" name="Calories"
+                                    class="form-control" placeholder="Calories Per Serving (ex: 350)">
+                            </div>
+
+                            <div class="col-md-6">
+                                <select [(ngModel)]="recipeDetails.cuisine" name="cuisine" class="form-select">
+                                    <option disabled selected>Choose Cuisine Type</option>
+
+                                    @for (cuisine of cuisineArray; track $index) {
+                                    <option [value]="cuisine">{{ cuisine }}</option>
+                                    }
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <select name="difficulty" [(ngModel)]="recipeDetails.difficulty" class="form-select">
+                                    <option hidden value="">Choose Mode of Cooking</option>
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Medium">Hard</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <div class="row g-3">
+
+
+                                    <div class="col-md-6">
+                                        <div class="d-flex gap-2">
+                                            <textarea #ingre class="form-control" rows="2"
+                                                placeholder="Add Recipe Ingredients"></textarea>
+
+                                            <button (click)="addIngredients(ingre)" type="button"
+                                                class="btn btn-primary btn-sm px-3">
+                                                +
+                                            </button>
+                                        </div>
+
+                                        <div class="mt-2">
+                                            @for (ing of ingredientsArray; track $index) {
+                                            <div class="d-flex gap-2 align-items-center my-2">
+                                                <input [value]="ing" type="text" class="form-control">
+
+                                                <button (click)="removeIngredient(ing)" class="btn btn-danger">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </div>
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="d-flex gap-2">
+                                            <textarea #instr class="form-control" rows="2"
+                                                placeholder="Cooking Instructions"></textarea>
+
+                                            <button type="button" (click)="addInstructions(instr)" type="button"
+                                                class="btn btn-primary btn-sm px-3">
+                                                +
+                                            </button>
+                                        </div>
+
+                                        <div class="mt-2">
+                                            @for (ing of instructionsArray; track $index) {
+                                            <div class="d-flex gap-2 align-items-center my-2">
+                                                <input [value]="ing" type="text" class="form-control">
+
+                                                <button type="button" (click)="removeInstructions(ing)"
+                                                    class="btn btn-danger">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </div>
+                                            }
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <label class="fw-bold">Choose Meal Type of the Recipe:
+                                    @if (id) {
+                                    @for (meal of mealArray; track
+                                    $index) {
+                                    {{meal}} <button class="btn" (click)="removeMealType(meal)"><i class="fa-solid fa-close"></i></button>
+                                    }
+                                    }
+                                    @else {
+                                    @for (meal of mealArray; track
+                                    $index) {
+                                    {{meal}} }
+                                    }
+                                </label>
+                                <div class="d-flex flex-wrap gap-3 mt-2">
+                                    @for (meal
+                                    of mealTypeArray; track $index) {
+                                    <label [for]="meal"><input (change)="addMealType($event)" [name]="meal"
+                                            type="checkbox" id="meal"> {{meal}}</label>
+
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-12 text-center mt-4">
+
+                                @if (id) {
+                                <button type="button" (click)="updateRecipe()" class="btn btn-danger px-5 py-2">Update
+                                    Recipe</button>
+                                }
+                                @else {
+                                <button type="button" (click)="addRecipe()" class="btn btn-success px-5 py-2">Add
+                                    Recipe</button>
+                                }
+
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+</div>

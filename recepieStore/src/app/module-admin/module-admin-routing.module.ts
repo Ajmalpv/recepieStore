@@ -1,0 +1,26 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { DownloadListComponent } from './download-list/download-list.component';
+import { RecipeListComponent } from './recipe-list/recipe-list.component';
+import { UserListComponent } from './user-list/user-list.component';
+import { FeedbackListComponent } from './feedback-list/feedback-list.component';
+import { ManageRecipeComponent } from './manage-recipe/manage-recipe.component';
+
+const routes: Routes = [
+  {path:'',component:DashboardComponent,title:"Admin Dashboard"},
+    {path:'download-list',component:DownloadListComponent,title:"DownloadList"},
+  {path:'recipelist',component:RecipeListComponent,title:"Recipe List"},
+  {path:'user-list',component:UserListComponent,title:"user List"},
+  {path:'feedback-list',component:FeedbackListComponent,title:"FeedBack List"},
+  {path:'add-recipe',component:ManageRecipeComponent,title:"Add Recipe"},
+    {path:'edit-recipe/:id',component:ManageRecipeComponent,title:"Edit Recipe"}
+
+
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class ModuleAdminRoutingModule { }

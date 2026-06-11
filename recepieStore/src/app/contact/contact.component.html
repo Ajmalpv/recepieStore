@@ -1,0 +1,133 @@
+<app-header></app-header>
+<div class="container bg-success py-5">
+    <div class="d-flex align-items-center justify-content-center">
+        <div class="text-center text-light col-lg-6">
+
+            <h2 class="fw-bold mb-4">Contact Us</h2>
+
+            <p class="text-white-50">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus
+                quisquam placeat exercitationem iste mollitia laboriosam nemo earum
+                laborum ab, in molestias ducimus deleniti dolorum sequi odio, facere
+                amet! Aliquam, dolore!
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row p-2 mt-4">
+        <div class="col-lg-5">
+
+            <h4 class="fw-bold">Get in Touch</h4>
+
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Id, possimus
+                architecto magni dicta ratione ipsum. Consequuntur, eum illum!
+                Repellendus maiores blanditiis magnam quasi corporis! Consectetur,
+                deserunt. Dignissimos suscipit asperiores ab.
+            </p>
+
+            <!-- Address -->
+            <div class="mt-3 d-flex align-items-center gap-3">
+                <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                    style="width:40px; height:40px;">
+                    <i class="fa-solid fa-location-dot"></i>
+                </span>
+
+                <div>
+                    <h5 class="fw-bold mb-0">Address</h5>
+                    <small>NYC 4567, PO Berlin</small>
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="mt-3 d-flex align-items-center gap-3">
+                <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                    style="width:40px; height:40px;">
+                    <i class="fa-solid fa-phone"></i>
+                </span>
+
+                <div>
+                    <h5 class="fw-bold mb-0">Phone Number</h5>
+                    <small>+1 234 567 890</small>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mt-3 d-flex align-items-center gap-3">
+                <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                    style="width:40px; height:40px;">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <div>
+                    <h5 class="fw-bold mb-0">Email</h5>
+                    <small>stvygy&#64;gmail.com</small>
+                </div>
+            </div>
+            <hr>
+
+            <div class="mt-2">
+                <h4 class="fw-bold">Follow Us</h4>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:40px; height:40px;">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </span>
+
+                    <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:40px; height:40px;">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+
+                    <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:40px; height:40px;">
+                        <i class="fa-brands fa-twitter"></i>
+                    </span>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-7">
+            <form [formGroup]="testimonyForm" (ngSubmit)="addFeedBack()" class="border mt-4 p-4 border-1 rounded">
+                <h2 class="text-center mb-3">Client Testimony</h2>
+
+                <div class="mb-3">
+                    <input type="text" class="form-control mb-2" placeholder="Name" formControlName="name">
+                    @if (testimonyForm.get('name')?.errors&& testimonyForm.get('name')?.touched) {
+                            <p class="text-danger">Invaild name</p>
+
+                    }
+                    <input type="email" class="form-control mb-2" placeholder="Email" formControlName="email">
+                     @if (testimonyForm.get('email')?.errors&& testimonyForm.get('email')?.touched) {
+                            <p class="text-danger">Invaild email</p>
+
+                    }
+                    <textarea class="form-control mb-2" placeholder="Message" rows="3" formControlName="message"></textarea>
+                     @if (testimonyForm.get('message')?.errors&& testimonyForm.get('message')?.touched) {
+                            <p class="text-danger">Invaild message</p>
+
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatibus voluptates quidem totam
+                        rem est commodi earum vero illum soluta provident. Atque architecto eius nihil blanditiis optio,
+                        quidem non vitae possimus.</p>
+                </div>
+
+                <div class="text-end">
+                    <button class="btn btn-success" type="submit" >Submit</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

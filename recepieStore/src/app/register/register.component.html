@@ -1,0 +1,56 @@
+<div class="container mt-5">
+  <div class="row justify-content-center align-items-center">
+
+    <!-- Register Form -->
+    <div class=" col-lg-6 d-flex justify-content-center">
+      <form [formGroup]="registerForm"  (ngSubmit)="register()" class="border border-2 rounded shadow p-5 bg-white w-75 mt-5">
+
+        <!-- Logo -->
+        <div class="d-flex justify-content-center align-items-center mb-4">
+          <i class="fa-solid fa-graduation-cap fs-2 text-dark "></i>
+          <h2 class="fw-bold mb-0">Cookpedia</h2>
+        </div>
+
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Username" formControlName="name">
+          @if (registerForm.get('name')?.errors&& registerForm.get('name')?.touched) {
+          <p class="text-danger">Inavlid name</p>
+          }
+        </div>
+
+        <div class="mb-3">
+          <input type="email" class="form-control" placeholder="E Mail" formControlName="email">
+          @if (registerForm.get('email')?.errors&& registerForm.get('email')?.touched) {
+          <p class="text-danger">Inavlid email</p>
+          }
+        </div>
+
+        <div class="mb-4">
+          <input type="password" class="form-control" placeholder="Password" formControlName="password">
+          @if (registerForm.get('password')?.errors&& registerForm.get('password')?.touched) {
+          <p class="text-danger">Inavlid password</p>
+          }
+        </div>
+
+        <button class="btn btn-success w-100">Register</button>
+
+      </form>
+    </div>
+
+    <!-- Info Section -->
+    <div class=" col-lg-6 d-flex justify-content-center">
+      <div class="w-100 mt-4 mt-lg-0">
+        <h2 class="fw-bold">Create New<br>Account</h2>
+        <p class="fw-bold mt-3">What you will get?</p>
+
+        <ul class="mt-4">
+          <li>Different Recipes</li>
+          <li>Easy way to Make Recipe</li>
+          <li>Save your Favorite Recipes</li>
+          <li>Download your Recipes</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>

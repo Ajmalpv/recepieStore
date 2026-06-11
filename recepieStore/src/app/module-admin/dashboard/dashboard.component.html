@@ -1,0 +1,100 @@
+<div class="row">
+    @if (issidebarOpen) {
+
+    <div class="col-lg-2">
+        <app-sidebar></app-sidebar>
+
+    </div>
+    }
+
+    <div [class]="colwidth">
+        <div class="bg-warning text-light p-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <h2><button (click)="menuClick()" class="btn "><i
+                            class="fa-solid fa-bars fa-2x text-light"></i></button>Welcome to Cookpedia</h2>
+
+                <div class="dropdown">
+                    <button class="btn text-light dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <i class="fa-regular fa-user fa-lg"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><button class="btn text-danger" (click)="logout()">Logout</button></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="mt-2 p-4 d-flex align-items-center justify-content-evenly flex-wrap rounded">
+
+
+            <div class="d-flex flex-column align-items-center justify-content-center bg-info rounded  p-4">
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-user fa-2x text-light"></i>
+                    <h4>Users</h4>
+                </div>
+                <h6 class="text-light">{{userCount}}</h6>
+            </div>
+
+            <div class="d-flex flex-column align-items-center justify-content-center bg-danger rounded  p-4">
+
+                <div class="d-flex align-items-center gap-2 text-light">
+                    <i class="fa-solid fa-bowl-food fa-2xl"></i>
+                    <h4>Recipes</h4>
+                </div>
+                <h6 class="text-light">{{recipesCount}}</h6>
+            </div>
+
+            <div class="d-flex flex-column align-items-center justify-content-center bg-primary rounded  p-4">
+
+                <div class="d-flex align-items-center gap-2 text-light">
+                    <i class="fa-solid fa-download fa-2xl "></i>
+                    <h4>Downloads</h4>
+                </div>
+                <h6 class="text-light">{{downloadsCount}}</h6>
+            </div>
+
+            <div class="d-flex flex-column align-items-center justify-content-center  rounded  p-4"
+                style="background-color: cadetblue;">
+
+                <div class="d-flex align-items-center gap-2 text-light">
+                    <i class="fa-solid fa-download fa-2xl"></i>
+                    <h4>Notifications</h4>
+                </div>
+                <h6 class="text-light"> You have <a routerLink="/admin/feedback-list"
+                        class="text-decoration-underline text-info">{{feedbackCount}}</a>pending Notifications </h6>
+            </div>
+
+        </div>
+
+        <!-- chart -->
+        <div class="mt-4">
+            <h4>Alanysi</h4>
+            <div class="row  d-flex align-items-center justify-content-between">
+                <!-- chart -->
+                <div class="col-8">
+
+<highcharts-chart 
+  [Highcharts]="Highcharts"
+  [options]="chartOptions"
+
+  style="width: 100%; height: 400px; display: block;"
+></highcharts-chart>
+
+                </div>
+                <div class="col-4">
+                    <mat-card class="demo-inline-calendar-card">
+                        <mat-calendar [(selected)]="selected"></mat-calendar>
+                    </mat-card>
+                    <p>Selected date: {{selected}}</p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

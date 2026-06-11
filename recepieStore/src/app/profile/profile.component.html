@@ -1,0 +1,56 @@
+<app-header></app-header>
+
+<div class="container my-5"> 
+    <div class="row g-4">
+
+        <!-- Recipe Download Section -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm p-4">
+                <h4 class="text-danger fw-bold mb-4">Download Recipe List</h4>
+
+                <div class="row g-3">
+                    @if(downloadRecipe.length>0){
+                    @for (item of downloadRecipe; track $index) {
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="text-center border rounded p-3 h-100">
+                            <img [src]='item.recipeImage' class="w-100 rounded mb-2" alt="Recipe Image">
+                            <p class="fw-bold mb-1">{{item.recipeName}}</p>
+
+                        </div>
+                    </div>
+
+                    }
+                    }
+                    @else {
+                    <h4 class="text-danger">No recipes Download...</h4>
+                    }
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="col-lg-4">
+            <div class="card shadow p-4 text-center">
+
+                <div class="bg-warning fw-bold text-danger p-2 rounded mb-4">
+                    <h5 class="mb-0">My Profile</h5>
+                </div>
+
+                <label class="d-block cursor-pointer">
+                    <img [src]='profilePic'
+                        class="rounded-circle border mb-3" width="120" alt="Profile Image">
+                    <input type="file" (change)="getfile($event)" hidden>
+                    <p class="text-muted small">Click image to change</p>
+                </label>
+
+                <button (click)="editProfile()" class="btn btn-success w-100 mt-2">
+                    Update Profile
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
